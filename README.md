@@ -1,5 +1,9 @@
 # Obsidian System Recording
 
+![Downloads](https://raw.githubusercontent.com/yut0takagi/obsidian-system-recording/stats/.github/stats/badge.svg)
+
+![Download history](https://raw.githubusercontent.com/yut0takagi/obsidian-system-recording/stats/.github/stats/downloads.svg)
+
 macOSのシステム音声（Zoom / Google Meet / Teams等の相手の声）とマイク音声をまとめて録音し、M4AファイルとしてVault内に保存するObsidianプラグイン。
 
 ## Requirements
