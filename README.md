@@ -189,12 +189,19 @@ first use from the GitHub release named by `HELPER_RELEASE_TAG` in [`src/binary.
 and verifies it against `EXPECTED_SHA256` in the same file. **The tag, the hash and the
 uploaded binary must belong together.**
 
+Pushing a tag `X.Y.Z` runs [`release.yml`](.github/workflows/release.yml). It builds and tests the
+plugin, attests `main.js` / `manifest.json` / `styles.css`, and creates a **draft** release with
+them. Users get the update only when you publish the draft.
+
 Plugin-only release (helper unchanged):
 
-1. `npm test && npm run lint && npm run build`
-2. Bump `manifest.json` / `versions.json` / `package.json`, commit, and tag `X.Y.Z`
-   (no `v` prefix — Obsidian matches the tag to `manifest.json`'s version).
-3. `gh release create X.Y.Z main.js manifest.json styles.css`
+1. Bump `manifest.json` / `versions.json` / `package.json` / `package-lock.json` in a pull request,
+   and merge it.
+2. Tag the merge commit on `main` and push the tag (no `v` prefix — Obsidian matches the tag to
+   `manifest.json`'s version): `git tag X.Y.Z && git push origin X.Y.Z`
+3. Edit the notes of the draft release, then publish it.
+4. Check the attestation of a downloaded file:
+   `gh attestation verify main.js -R yut0takagi/obsidian-system-recording`
 
 Release with a new helper:
 
@@ -202,6 +209,7 @@ Release with a new helper:
 2. `cp swift-helper/.build/release/SystemRecorder system-recorder`
 3. `shasum -a 256 system-recorder` — copy the hex into `EXPECTED_SHA256`, and set
    `HELPER_RELEASE_TAG` to the new version `X.Y.Z`, both in `src/binary.ts`.
-4. `npm run build` (bundles the updated hash into `main.js`), then `npm test && npm run lint`.
-5. Bump `manifest.json` / `versions.json` / `package.json`, commit, and tag `X.Y.Z`.
-6. `gh release create X.Y.Z main.js manifest.json styles.css system-recorder`
+4. Follow steps 1 and 2 above, with the change to `src/binary.ts` in the same pull request.
+5. Add the helper to the draft **before** publishing it: `gh release upload X.Y.Z system-recorder`.
+   The helper is built locally, so it has no attestation; the plugin checks its SHA-256 instead.
+6. Edit the notes and publish the draft.
