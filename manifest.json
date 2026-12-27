@@ -1,7 +1,7 @@
 {
 	"id": "system-recording",
 	"name": "System Recording",
-	"version": "1.1.2",
+	"version": "1.1.3",
 	"minAppVersion": "1.1.0",
 	"description": "Record system audio (Zoom, Meet, Teams) and your microphone, and save as M4A in your vault.",
 	"author": "Yuto Takagi",
