@@ -4,6 +4,47 @@
 
 ![Download history](https://raw.githubusercontent.com/yut0takagi/obsidian-system-recording/stats/.github/stats/downloads.svg)
 
+An Obsidian plugin that records your Mac's system audio (the other side of a Zoom, Google Meet, or Teams call) together with your microphone, and saves the recording as an M4A file in your vault.
+
+[日本語の説明](#日本語)
+
+## English
+
+### Requirements
+
+- macOS 13.0 or later on Apple Silicon
+- Obsidian Desktop
+
+### Features
+
+- Captures system audio with ScreenCaptureKit. No extra audio driver is needed, and the other side is recorded even when you wear headphones
+- Records your microphone at the same time, mixed into one file
+- Saves as M4A (AAC, up to about 43 MB per hour) by default, or as WAV (about 635 MB per hour)
+- Inserts a link to the recording into the note that was open when you started
+- Optionally shows a notice to start recording when a Google Calendar event begins
+- Offers an API that lets other plugins start and stop a recording
+- Shows the elapsed time in the status bar while recording
+
+### Usage
+
+1. Install **System Recording** from Settings → Community plugins → Browse, then enable it.
+2. Click the microphone icon in the ribbon, or run "Start recording" from the command palette.
+3. On the first recording, the plugin downloads its macOS helper, and macOS asks for the Screen Recording and Microphone permissions.
+4. Click the icon again, or run "Stop recording". The file is saved to the `recordings` folder unless you change it in the settings.
+
+### Privacy and system access
+
+- Recordings are saved only in your vault. Audio is never sent anywhere.
+- The plugin uses the network for two things only:
+  - downloading the macOS helper (`system-recorder`) from this repository's GitHub releases, verified with SHA-256
+  - signing in to Google and reading your events through the Google Calendar API (read-only scope `calendar.readonly`), if you turn on the calendar integration
+- The plugin runs two programs: the helper, which captures the audio, and macOS's built-in `afconvert`, which converts it to M4A. This is why it needs shell execution and direct file system access.
+- On Obsidian 1.11.4 or later, the calendar client secret and tokens are kept in Obsidian's secret storage. On older versions they are stored in `data.json`.
+
+The sections below cover the settings, calendar setup, and plugin API in Japanese.
+
+## 日本語
+
 macOSのシステム音声（Zoom / Google Meet / Teams等の相手の声）とマイク音声をまとめて録音し、M4AファイルとしてVault内に保存するObsidianプラグイン。
 
 ## Requirements
