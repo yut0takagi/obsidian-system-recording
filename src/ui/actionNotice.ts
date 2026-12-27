@@ -5,7 +5,7 @@ import { Notice } from "obsidian";
  * Clicking the button runs `onClick` and dismisses the notice.
  */
 export function actionNotice(message: string, buttonLabel: string, onClick: () => void): Notice {
-	const frag = window.activeDocument.createDocumentFragment();
+	const frag = window.createFragment();
 	const container = frag.createDiv();
 	container.createSpan({ text: message });
 	const btn = container.createEl("button", {

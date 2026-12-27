@@ -55,7 +55,7 @@ export function createApi(controller: RecordingController): SystemRecordingApi {
 		startRecording: (options?: StartOptions) => controller.start(cleanOptions(options)),
 		stopRecording: () => controller.stop(),
 		isRecording: () => controller.isRecording(),
-		on: on as SystemRecordingApi["on"],
+		on,
 	});
 }
 
